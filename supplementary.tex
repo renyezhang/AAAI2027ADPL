@@ -1,0 +1,1288 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm,bm}
+
+\pdfinfo{
+/TemplateVersion (2027.2)
+}
+
+\setcounter{secnumdepth}{2}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda_{\varepsilon}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\RRp}{\mathsf{R}_{+}}
+\newcommand{\RRm}{\mathsf{R}_{-}}
+\newcommand{\NN}{\mathsf{N}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\Vbase}{V_{\mathrm{base}}}
+
+\title{Technical Supplement: Offline Policy Learning under Action-Disclosure Privacy}
+\author{
+    %Authors
+    % All authors must be in the same font size and format.
+    Renye Zhang\textsuperscript{\rm 1,\rm 2},
+    Huimei He\textsuperscript{\rm 3},
+    Feng Chen\textsuperscript{\rm 2},
+    Chen Hou\textsuperscript{\rm 2},
+    Yijie Gao\textsuperscript{\rm 3},
+    Guo Ye\textsuperscript{\rm 3},
+    Yiyan Huang\textsuperscript{\rm 2}\corresponding
+}
+\affiliations{
+    %Afiliations
+    \textsuperscript{\rm 1}Southern University of Science and Technology, Guangdong, China\\
+    \textsuperscript{\rm 2}Great Bay University, Guangdong, China\\
+    \textsuperscript{\rm 3}MYBank, Ant Group, Zhejiang, China\\
+    % If you have multiple authors and multiple affiliations
+    % use superscripts in text and roman font to identify them.
+    % For example,
+
+    % Sunil Issar\textsuperscript{\rm 2},
+    % J. Scott Penberthy\textsuperscript{\rm 3},
+    % George Ferguson\textsuperscript{\rm 4}\corresponding,
+    % Hans Guesgen\textsuperscript{\rm 5}
+    % Note that the comma should be placed after the superscrip
+%
+% See more examples next
+}
+
+\begin{document}
+\maketitle
+
+\appendix
+
+
+\section{Additional Population Results}
+\label{app:population-results}
+
+\begin{proposition}[Posterior-Odds Interpretation]
+\label{prop:posterior}
+Fix $x$ with $0<\Pp(S=1\mid X=x)<1$. Let $\mathsf O_x(d)$ be the posterior odds of $S=1$ after observing $D_q=d$, and let $\mathsf O_x$ be the prior odds given $X=x$. If $q\in\cQ_{\eps}$, every released action $d$ of positive probability satisfies
+\[
+\left|\log\frac{\mathsf O_x(d)}{\mathsf O_x}\right|\le\eps.
+\]
+\end{proposition}
+
+\begin{proof}[Proof]
+Bayes' rule gives, whenever the conditioning event has positive probability,
+\[
+\frac{\mathsf O_x(d)}{\mathsf O_x}
+=\frac{Q_x(d\mid1)}{Q_x(d\mid0)}.
+\]
+Conditional action-LDP places the right-hand side in $[e^{-\eps},e^{\eps}]$. If one likelihood is zero, action-LDP forces the other to be zero, so the action event has zero probability and is excluded by the premise. Taking logarithms proves the claim.
+\end{proof}
+
+\begin{proposition}[Finite Privacy Rules Out Deterministic State Separation]
+\label{prop:det-impossible}
+Fix $x$ and finite $\eps$. If $q_0(x),q_1(x)\in\{0,1\}$ and $q_0(x)\ne q_1(x)$, then conditional $\eps$-action-LDP fails. Deterministic policies with $q_0(x)=q_1(x)$ remain private.
+\end{proposition}
+
+\begin{proof}[Proof]
+Suppose $(q_0,q_1)=(0,1)$. For $d=1$, action-LDP would require $1=q_1\le e^{\eps}q_0=0$, a contradiction. The case $(q_0,q_1)=(1,0)$ is symmetric. If $q_0=q_1$, the conditional action distribution is identical under both states, so the mechanism is $0$-action-LDP.
+\end{proof}
+
+\begin{proposition}[Minimality of the Two Coordinates]
+\label{prop:minimality}
+Fix $x$ and $\eps>0$. The conditional incremental welfare of every feasible binary mechanism is determined by $(M(x),H(x))$. Conversely, if two coordinate pairs assign the same welfare to every mechanism in $\cQ_{\eps}$, then the pairs are equal. At $\eps=0$, only $M$ is decision-relevant.
+\end{proposition}
+
+\begin{proof}[Proof]
+Every feasible conditional mechanism has incremental welfare $Mm+Hd$, so $(M,H)$ is sufficient. Conversely, equality of welfare at $\TT$ and $\NN$ identifies $M$. Equality of the welfare difference between $\RRp$ and $\RRm$ identifies $\lambda_{\eps}H$. Because $\lambda_{\eps}>0$ for $\eps>0$, it also identifies $H$. At $\eps=0$, every feasible mechanism has $d=0$.
+\end{proof}
+
+The unconstrained and sensitive-blind conditional values are
+\begin{align*}
+\Phi_{\infty}(M,H)&=\frac{M+\max\{|M|,|H|\}}2,\\
+\Phi_0(M,H)&=\frac{M+|M|}{2}.
+\end{align*}
+
+\begin{theorem}[Privacy Price and Personalization Gain]
+\label{thm:price-gain}
+The conditional welfare loss relative to the unconstrained oracle is
+\begin{equation}
+\begin{aligned}
+\Delta_{\mathrm{priv},\eps}(M,H)
+=\frac12\big[&\max\{|M|,|H|\}\\
+&-\max\{|M|,\lambda_{\eps}|H|\}\big].
+\end{aligned}
+\label{eq:privacy-price}
+\end{equation}
+The gain over the best sensitive-blind rule is
+\begin{equation}
+G_{\mathrm{pers},\eps}(M,H)
+=\frac12[\lambda_{\eps}|H|-|M|]_+.
+\label{eq:pers-gain}
+\end{equation}
+If $C_0C_1<0$, the critical budget for strict state differentiation is
+\[
+\eps_{\mathrm{crit}}
+=2\operatorname{arctanh}\left(\frac{|M|}{|H|}\right)
+=\left|\log\frac{|C_1|}{|C_0|}\right|.
+\]
+If $C_0C_1\ge0$, the privacy price is zero for every budget.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:price-gain}]
+The unconstrained oracle selects each state separately, so its conditional incremental value is $[C_0]_++[C_1]_+$. Since $C_0=(M-H)/2$ and $C_1=(M+H)/2$,
+\[
+[C_0]_++[C_1]_+
+=\frac{M+\max\{|M|,|H|\}}{2}.
+\]
+Subtracting $\Phi_{\eps}(M,H)$ gives Equation~\eqref{eq:privacy-price}, and subtracting $\Phi_0(M,H)=(M+|M|)/2$ gives Equation~\eqref{eq:pers-gain}.
+
+Because $C_0C_1=(M^2-H^2)/4$, the condition $C_0C_1\ge0$ is equivalent to $|M|\ge|H|$. In that case $|M|\ge\lambda_{\eps}|H|$ for every $\eps\ge0$, so the private and unconstrained values coincide and the privacy price is zero. If $C_0C_1<0$, then $|H|>|M|$. A randomized, state-differentiated mechanism is strictly better than the pooled mechanisms precisely when $\lambda_{\eps}|H|>|M|$. Since $\lambda_{\eps}=\tanh(\eps/2)$ is strictly increasing, this is equivalent to
+\[
+\eps>2\operatorname{arctanh}\!\left(\frac{|M|}{|H|}\right).
+\]
+At equality, the best pooled and randomized mechanisms tie; hence the displayed value is the critical budget for \emph{strict} differentiation. Finally, for $|H|>|M|$,
+\[
+2\operatorname{arctanh}\!\left(\frac{|M|}{|H|}\right)
+=\log\!\left(\frac{|H|+|M|}{|H|-|M|}\right)
+=\left|\log\frac{|C_1|}{|C_0|}\right|,
+\]
+where the outer absolute value accounts for the two possible signs of $M/H$. This proves all claims.
+\end{proof}
+
+\section{Orthogonality and Uniform Coordinate Regression}
+\label{app:orthogonality}
+
+\begin{proposition}[Exact Finite-Sample Deployment Privacy]
+\label{prop:learned-private}
+For every finite $\eps$, every realized training sample, and every realization of the fitted nuisance and coordinate functions, Algorithm~1 returns a mechanism in $\cQ_{\eps}$.
+\end{proposition}
+
+\begin{proof}
+Every canonical mechanism satisfies the diamond constraints. The fitted rule selects one of these mechanisms at each $x$, including under the fixed tie convention. The pointwise likelihood-ratio inequalities therefore hold for every realized fit. Conditioning on the training procedure does not change them.
+\end{proof}
+
+\begin{proposition}[Stable-Smoother Decomposition]
+\label{prop:stable-smoother}
+Fix $j\in\{M,H\}$. Conditional on the nuisance sample and the regression design, suppose
+\[
+\widehat j(x)=\sum_{i\in\cD_{\mathrm{reg}}}
+W_{j,i,h}(x)\widehat\Psi_{j,i}.
+\]
+Define the associated smoother by
+\[
+(\mathcal S_{j,h}f)(x)=\sum_{i\in\cD_{\mathrm{reg}}}
+W_{j,i,h}(x)f(X_i).
+\]
+Assume, on an event of conditional probability at least $1-\zeta_n$,
+\begin{align*}
+\norm{\mathcal S_{j,h}f}_{\infty,P_X}&\le C_S\norm f_{\infty,P_X},\\
+\norm{\mathcal S_{j,h}j-j}_{\infty,P_X}&\le C_Ah^{\beta_j},\\
+\norm{\widehat j-\mathcal S_{j,h}(j+b_j)}_{\infty,P_X}
+&\le C_V\sqrt{\frac{\log(n/\zeta_n)}{nh^d}}.
+\end{align*}
+Then
+\begin{equation}
+\begin{aligned}
+\norm{\widehat j-j}_{\infty,P_X}
+\le{}&C_V\sqrt{\frac{\log(n/\zeta_n)}{nh^d}}\\
+&+C_Ah^{\beta_j}+C_S\norm{b_j}_{\infty,P_X}.
+\end{aligned}
+\label{eq:stable-smoother}
+\end{equation}
+No smoothness condition on $b_j$ is needed.
+\end{proposition}
+
+\begin{proof}
+Add and subtract the smoothed conditional mean:
+\[
+\widehat j-j
+=\{\widehat j-\mathcal S_{j,h}(j+b_j)\}
++\{\mathcal S_{j,h}j-j\}+\mathcal S_{j,h}b_j.
+\]
+The result follows from the three assumed bounds.
+\end{proof}
+
+\begin{definition}[Regular Support and H\"older Class]
+\label{def:regular-holder}
+A compact set $\mathcal A\subset[0,1]^d$ is $(c_0,r_0)$-regular if
+\[
+\operatorname{Leb}\{\mathcal A\cap B(x,r)\}
+\ge c_0\operatorname{Leb}\{B(x,r)\},
+\qquad x\in\mathcal A,\quad 0<r\le r_0.
+\]
+For $\beta>0$, put $\ell_\beta=\lceil\beta\rceil-1$. We write $g\in\Sigma_{\mathcal A}(\beta,L)$ if, for every $x\in\mathcal A$, there is a polynomial $T_x$ of total degree at most $\ell_\beta$ such that $T_x(x)=g(x)$ and
+\[
+|g(z)-T_x(z)|\le L\|z-x\|^{\beta},
+\qquad z\in\mathcal A.
+\]
+This Taylor-remainder definition also covers integer $\beta$ without an ambiguous choice of polynomial order.
+\end{definition}
+
+Fix an order $\ell\ge0$. Let
+$\mathcal I_\ell=\{r\in\mathbb N_0^d:|r|\le\ell\}$, where $|r|=\sum_{k=1}^dr_k$ and $r!=\prod_{k=1}^dr_k!$,
+$p_\ell=|\mathcal I_\ell|$, and
+\[
+U_\ell(u)=\big(u^r/r!\big)_{r\in\mathcal I_\ell}\in\mathbb R^{p_\ell},
+\]
+with first coordinate equal to one. Fix once and for all a nonnegative kernel $K$ that is bounded and Lipschitz, vanishes outside $B(0,1)$, and satisfies
+$K(u)\ge k_0>0$ on $B(0,1/2)$. For i.i.d. regression observations $(X_i,Z_i)_{i=1}^N$, define
+\begin{align}
+\widehat\Gamma_{\ell,h}(x)
+&=\frac1{Nh^d}\sum_{i=1}^N
+K\!\left(\frac{X_i-x}{h}\right)
+U_\ell\!\left(\frac{X_i-x}{h}\right)
+U_\ell\!\left(\frac{X_i-x}{h}\right)^{\!\top},
+\label{eq:empirical-gram}\\
+W_{i,\ell,h}(x)
+&=\frac1{Nh^d}e_1^\top\widehat\Gamma_{\ell,h}(x)^{-1}
+U_\ell\!\left(\frac{X_i-x}{h}\right)
+K\!\left(\frac{X_i-x}{h}\right),
+\label{eq:lp-weight}\\
+\widehat g_h(x)&=\sum_{i=1}^N W_{i,\ell,h}(x)Z_i,
+\label{eq:lp-estimator}
+\end{align}
+whenever the empirical Gram matrix is invertible. If it is singular at $x$, define $\widehat g_h(x)=0$. Here $e_1=(1,0,\ldots,0)^\top$. This deterministic fallback makes the estimator globally defined; Lemma~\ref{lem:lp-weights} shows that it is unused on the high-probability design event.
+
+\begin{lemma}[Regular Support Implies Population Moment Nondegeneracy]
+\label{lem:population-moment}
+Suppose $\mathcal A$ is $(c_0,r_0)$-regular and $X$ has a density $\mu$ satisfying
+$0<\underline\mu\le\mu\le\overline\mu$ on $\mathcal A$. For every fixed $\ell$, there is
+$\kappa_\ell>0$, depending only on
+$(d,\ell,c_0,\underline\mu,k_0)$, such that for all
+$x\in\mathcal A$ and $0<h\le2r_0$,
+\[
+\lambda_{\min}\{\Gamma_{\ell,h}(x)\}\ge\kappa_\ell,
+\qquad
+\Gamma_{\ell,h}(x)=\E\{\widehat\Gamma_{\ell,h}(x)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+After the change of variables $z=x+hu$,
+\[
+a^\top\Gamma_{\ell,h}(x)a
+=\int K(u)\{a^\top U_\ell(u)\}^2
+\mu(x+hu)\one\{x+hu\in\mathcal A\}\,du.
+\]
+Regularity with radius $h/2$ implies that $E_{x,h}=\{u\in B(0,1/2):x+hu\in\mathcal A\}$ has Lebesgue measure at least $c_*=c_0\operatorname{Leb}\{B(0,1/2)\}$. We claim that
+\begin{equation}
+\inf_{\|a\|_2=1}
+\inf_{\substack{E\subset B(0,1/2)\\
+\operatorname{Leb}(E)\ge c_*}}
+\int_E\{a^\top U_\ell(u)\}^2\,du>0.
+\label{eq:poly-small-set}
+\end{equation}
+Suppose instead that the infimum were zero. Then there would be unit vectors $a_m$ and measurable sets $E_m\subset B(0,1/2)$ with $\operatorname{Leb}(E_m)\ge c_*$ such that $\int_{E_m}\{a_m^\top U_\ell(u)\}^2du\to0$. By compactness of the unit sphere, after passing to a subsequence, $a_m\to a$ with $\|a\|_2=1$. Put $p_m(u)=a_m^\top U_\ell(u)$ and $p(u)=a^\top U_\ell(u)$. Because this is a fixed finite-dimensional polynomial family, $p_m\to p$ uniformly on $B(0,1/2)$.
+
+For every $\delta>0$, Markov's inequality gives
+\[
+\operatorname{Leb}\{E_m\cap\{|p_m|>\delta\}\}
+\le \delta^{-2}\int_{E_m}p_m(u)^2\,du\longrightarrow0.
+\]
+Consequently, $\operatorname{Leb}\{|p_m|\le\delta\}\ge c_*-o(1)$. Uniform convergence implies that, for all sufficiently large $m$, $\{|p_m|\le\delta\}\subseteq\{|p|\le2\delta\}$, and hence $\operatorname{Leb}\{|p|\le2\delta\}\ge c_*$. Letting $\delta\downarrow0$ and using continuity from above of Lebesgue measure yields $\operatorname{Leb}\{p=0\}\ge c_*$. The monomials forming $U_\ell$ are linearly independent and $\|a\|_2=1$, so $p$ is a nonzero polynomial. A nonzero polynomial on $\mathbb R^d$ has a zero set of Lebesgue measure zero, a contradiction. This proves Equation~\eqref{eq:poly-small-set}.
+
+For every unit vector $a$, the defining properties of $K$ and $\mu$ now give
+\[
+a^\top\Gamma_{\ell,h}(x)a
+\ge k_0\underline\mu
+\int_{E_{x,h}}\{a^\top U_\ell(u)\}^2du
+\ge \kappa_\ell
+\]
+for a constant $\kappa_\ell>0$ depending only on the stated fixed quantities. Taking the infimum over $a$ proves the eigenvalue bound uniformly in $x$ and $h$.
+\end{proof}
+
+\begin{assumption}[Explicit Local-Polynomial Regression Conditions]
+\label{ass:uniform-lp}
+Conditional on the nuisance sample, for each $j\in\{M,H\}$ the regression observations
+$(X_i,\widehat\Psi_{j,i})_{i=1}^N$ are i.i.d. and satisfy the following conditions.
+\begin{enumerate}
+\item $P_X$ has a density between $\underline\mu$ and $\overline\mu$ on a fixed $(c_0,r_0)$-regular compact support $\mathcal A\subset[0,1]^d$.
+\item $j\in\Sigma_{\mathcal A}(\beta_j,L_j)$ and
+$\E(\widehat\Psi_j\mid X=x)=j(x)+b_j(x)$.
+\item The residual
+$\epsilon_j=\widehat\Psi_j-j(X)-b_j(X)$ is conditionally $\sigma_j$-sub-Gaussian:
+$\E\{\exp(t\epsilon_j)\mid X\}\le\exp(\sigma_j^2t^2/2)$ for all $t\in\mathbb R$.
+\item The estimator in Equations~\eqref{eq:empirical-gram}--\eqref{eq:lp-estimator} uses $\ell=\ell_{\beta_j}$ and a deterministic bandwidth $0<h_j\le r_0$ satisfying
+$Nh_j^d\ge C_0\log(N/\zeta)$ for a sufficiently large constant $C_0$. We write $\widehat j=\widehat g_{h_j}$ in Equation~\eqref{eq:lp-estimator}.
+\end{enumerate}
+No empirical eigenvalue, equivalent-weight, or fitted-polynomial regularity is assumed.
+\end{assumption}
+
+\begin{lemma}[Uniform Local-Polynomial Weight Bounds]
+\label{lem:lp-weights}
+Under Assumption~\ref{ass:uniform-lp}, write $h=h_j$ and $\ell=\ell_{\beta_j}$. There are constants $C,c>0$ such that, with conditional probability at least $1-c\zeta$, simultaneously for every $x\in\mathcal A$,
+\begin{align}
+\lambda_{\min}\{\widehat\Gamma_{\ell,h}(x)\}&\ge\kappa_\ell/2,
+\label{eq:empirical-eigen}\\
+\sum_{i=1}^N|W_{i,\ell,h}(x)|&\le C,
+\label{eq:l1-weight}\\
+\sum_{i=1}^N W_{i,\ell,h}(x)^2&\le\frac{C}{Nh^d}.
+\label{eq:l2-weight}
+\end{align}
+The constants are uniform over all distributions obeying the fixed constants in Assumption~\ref{ass:uniform-lp}.
+\end{lemma}
+
+\begin{proof}
+Write $N_{rh}(x)=\sum_i\one\{\|X_i-x\|\le rh\}$ for $r\in\{1,2\}$. Balls in $\mathbb R^d$ form a VC class. A relative VC inequality, together with the density upper bound, gives constants $C_1,C_2,c_2>0$ such that
+\begin{equation}
+\Pp\left\{
+\sup_{x\in\mathcal A}\max_{r\in\{1,2\}}N_{rh}(x)>C_1Nh^d
+\right\}
+\le C_2\exp(-c_2Nh^d).
+\label{eq:uniform-count}
+\end{equation}
+By increasing the constant $C_0$ in Assumption~\ref{ass:uniform-lp}, the probability on the right is at most a constant multiple of $\zeta$.
+
+For fixed $x$, define
+\[
+Y_i(x)=h^{-d}K\!\left(\frac{X_i-x}{h}\right)
+U_\ell\!\left(\frac{X_i-x}{h}\right)
+U_\ell\!\left(\frac{X_i-x}{h}\right)^{\!\top},
+\]
+so that $\widehat\Gamma_{\ell,h}(x)=N^{-1}\sum_iY_i(x)$. Boundedness and compact support of $K$ and $U_\ell$ imply $\|Y_i(x)\|_{\mathrm{op}}\le Ch^{-d}$. Moreover, $Y_i(x)$ is nonzero only when $X_i\in B(x,h)$, an event of probability at most $Ch^d$; consequently,
+\[
+\left\|\E\{Y_i(x)-\E Y_i(x)\}^2\right\|_{\mathrm{op}}
+\le Ch^{-d}.
+\]
+Matrix Bernstein's inequality applied to $N^{-1}\sum_i\{Y_i(x)-\E Y_i(x)\}$ therefore yields, for every fixed $t\in(0,1)$,
+\begin{equation}
+\Pp\!\left\{
+\|\widehat\Gamma_{\ell,h}(x)-\Gamma_{\ell,h}(x)\|_{\mathrm{op}}>t
+\right\}
+\le2p_\ell\exp(-c_3Nh^dt^2).
+\label{eq:fixed-gram}
+\end{equation}
+
+Let $\mathcal N$ be a Euclidean $hN^{-3}$-net of $\mathcal A$. Its cardinality is at most $C(N^3/h)^d$. The bandwidth condition implies $\log|\mathcal N|\le C\log(N/\zeta)$, so Equation~\eqref{eq:fixed-gram}, with $t=\kappa_\ell/4$, and a union bound give
+\[
+\max_{x^\circ\in\mathcal N}
+\|\widehat\Gamma_{\ell,h}(x^\circ)-\Gamma_{\ell,h}(x^\circ)\|_{\mathrm{op}}
+\le\kappa_\ell/4
+\]
+outside an event of probability at most $C\zeta$, provided $C_0$ is sufficiently large.
+
+It remains to extend this bound off the net. If $\|x-x'\|\le h$, the Lipschitz property of $u\mapsto K(u)U_\ell(u)U_\ell(u)^\top$ and the count event in Equation~\eqref{eq:uniform-count} imply
+\[
+\|\widehat\Gamma_{\ell,h}(x)-\widehat\Gamma_{\ell,h}(x')\|_{\mathrm{op}}
+\le \frac{C}{Nh^d}N_{2h}(x)\frac{\|x-x'\|}{h}
+\le C\frac{\|x-x'\|}{h}.
+\]
+The same Lipschitz bound holds for the population matrix after taking expectations. For any $x\in\mathcal A$, choose $x^\circ\in\mathcal N$ with $\|x-x^\circ\|\le hN^{-3}$. Then
+\[
+\|\widehat\Gamma_{\ell,h}(x)-\Gamma_{\ell,h}(x)\|_{\mathrm{op}}
+\le\kappa_\ell/4+CN^{-3}.
+\]
+For all sufficiently large admissible $N$, the right-hand side is at most $\kappa_\ell/2$. The finitely many smaller values can be excluded by choosing $C_0$ larger: because $h\le r_0$ and $\zeta<1/2$, no such pair $(N,h)$ can then satisfy $Nh^d\ge C_0\log(N/\zeta)$. Lemma~\ref{lem:population-moment} and Weyl's inequality now give Equation~\eqref{eq:empirical-eigen} simultaneously for every $x\in\mathcal A$.
+
+On this event, $\|\widehat\Gamma_{\ell,h}(x)^{-1}\|_{\mathrm{op}}\le2/\kappa_\ell$. Since $U_\ell$ and $K$ are bounded on the unit ball and a weight is zero unless $\|X_i-x\|\le h$,
+\[
+\sum_i|W_{i,\ell,h}(x)|
+\le\frac{C}{Nh^d}N_h(x)\le C,
+\]
+which proves Equation~\eqref{eq:l1-weight}. The same bounds give $\max_i|W_{i,\ell,h}(x)|\le C/(Nh^d)$, and therefore
+\[
+\sum_iW_{i,\ell,h}(x)^2
+\le\max_i|W_{i,\ell,h}(x)|\sum_i|W_{i,\ell,h}(x)|
+\le\frac{C}{Nh^d},
+\]
+proving Equation~\eqref{eq:l2-weight}. Combining the count, net, and matrix-concentration events completes the proof.
+\end{proof}
+
+\begin{lemma}[Uniform Coordinate Regression]
+\label{lem:uniform-regression}
+Under Assumption~\ref{ass:uniform-lp}, for every $0<\zeta<1/2$, with conditional probability at least $1-C\zeta$,
+\begin{equation}
+\norm{\widehat j-j}_{\infty,P_X}
+\le C\left\{h_j^{\beta_j}
++\sigma_j\sqrt{\frac{\log(N/\zeta)}{Nh_j^d}}
++\norm{b_j}_{\infty,P_X}\right\}.
+\label{eq:uniform-coordinate-regression}
+\end{equation}
+Consequently, for
+\[
+h_j\asymp\left\{\frac{\log(N/\zeta)}{N}\right\}^{1/(2\beta_j+d)},
+\]
+the first two terms are of order
+$\{\log(N/\zeta)/N\}^{\beta_j/(2\beta_j+d)}$.
+\end{lemma}
+
+\begin{proof}
+Work on the design event of Lemma~\ref{lem:lp-weights}; in particular, every empirical Gram matrix is invertible and the deterministic fallback is not used. The normal equations imply exact reproduction of every polynomial $P$ of degree at most $\ell$:
+\begin{equation}
+\sum_iW_{i,\ell,h}(x)P(X_i)=P(x).
+\label{eq:polynomial-reproduction}
+\end{equation}
+Let $T_x$ be the polynomial supplied by Definition~\ref{def:regular-holder}. Since $W_i(x)=0$ unless $\|X_i-x\|\le h$, Equation~\eqref{eq:polynomial-reproduction} gives
+\begin{align}
+\left|\sum_iW_i(x)j(X_i)-j(x)\right|
+&=\left|\sum_iW_i(x)\{j(X_i)-T_x(X_i)\}\right|\nonumber\\
+&\le L_jh^{\beta_j}\sum_i|W_i(x)|
+\le CL_jh^{\beta_j}.
+\label{eq:lp-bias}
+\end{align}
+Likewise, the nuisance-induced conditional bias is bounded, without any smoothness assumption on $b_j$, by
+\[
+\left|\sum_iW_i(x)b_j(X_i)\right|
+\le C\|b_j\|_{\infty,P_X}.
+\]
+
+It remains to control $\mathbb G_h(x)=\sum_iW_i(x)\epsilon_{j,i}$. Conditional on the design, the residuals are independent and conditionally sub-Gaussian. Hence, by Equation~\eqref{eq:l2-weight},
+\[
+\E\{\exp(t\mathbb G_h(x))\mid X_1,\ldots,X_N\}
+\le\exp\!\left(\frac{C\sigma_j^2t^2}{2Nh^d}\right).
+\]
+On an $hN^{-3}$-net $\mathcal N$ of $\mathcal A$, whose logarithmic cardinality is $O\{\log(N/\zeta)\}$, the sub-Gaussian tail bound and a union bound imply
+\[
+\max_{x^\circ\in\mathcal N}|\mathbb G_h(x^\circ)|
+\le C\sigma_j\sqrt{\frac{\log(N/\zeta)}{Nh^d}}
+\]
+outside an event of conditional probability at most $C\zeta$.
+
+For completeness, we verify the extension from $\mathcal N$. On the design event, the resolvent identity $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$, the uniform eigenvalue bound, the Lipschitz kernel, and Equation~\eqref{eq:uniform-count} imply that, whenever $\|x-x'\|\le h$,
+\begin{equation}
+\sum_i|W_i(x)-W_i(x')|
+\le C\frac{\|x-x'\|}{h}.
+\label{eq:weight-lipschitz}
+\end{equation}
+Indeed, the change in each weight is the sum of the change in the kernel-polynomial factor and the change in the inverse Gram matrix; the latter is controlled by the resolvent identity and the Lipschitz bound for $\widehat\Gamma_{\ell,h}$. Only observations in $B(x,2h)$ can contribute, and their number is $O(Nh^d)$ on the count event.
+
+A union bound applied to the conditional sub-Gaussian tails also gives
+\[
+\max_{1\le i\le N}|\epsilon_{j,i}|
+\le C\sigma_j\sqrt{\log(N/\zeta)}
+\]
+with conditional probability at least $1-\zeta$. If $x^\circ$ is the closest net point to $x$, Equation~\eqref{eq:weight-lipschitz} therefore yields
+\[
+|\mathbb G_h(x)-\mathbb G_h(x^\circ)|
+\le CN^{-3}\sigma_j\sqrt{\log(N/\zeta)},
+\]
+which is dominated by the displayed stochastic rate under the bandwidth condition. Combining the polynomial approximation, nuisance-bias, and stochastic bounds, and then taking the supremum over $x\in\mathcal A$, proves Equation~\eqref{eq:uniform-coordinate-regression}. The union of the design and stochastic failure events has conditional probability at most $C\zeta$.
+\end{proof}
+
+\section{Proofs of Theoretical Results}
+\label{app:regret}
+
+\subsection{Proof of Proposition 1}
+
+\begin{proof}
+Condition on $(X,S,Y(0),Y(1))$ and average over the deployment randomizer:
+\[
+\E\{Y(D_q)\mid X,S,Y(0),Y(1)\}
+=(1-q_S(X))Y(0)+q_S(X)Y(1).
+\]
+Taking expectations and using consistency and unconfoundedness gives
+\[
+V(q)=\E[\mu_{0,0}(X,S)]
++\E\!\left[q_S(X)\{\mu_{1,0}(X,S)-\mu_{0,0}(X,S)\}\right].
+\]
+Conditioning the second term on $X$ and separating the two sensitive states yields
+\[
+V(q)=\E[\mu_{0,0}(X,S)]
++\E_X\{C_0(X)q_0(X)+C_1(X)q_1(X)\},
+\]
+which is Equation~(3). If state $s$ is absent at a context $x$, then
+$\one\{S=s\}=0$ almost surely conditional on $X=x$, and therefore $C_s(x)=0$ without requiring a state-specific treatment effect outside the realized support.
+\end{proof}
+
+\subsection{Proof of Lemma 1}
+
+\begin{proof}
+Condition on $(X,S)$. Treatment overlap makes every denominator in Equation~(4) well defined on the observed support. By the definitions of the outcome regressions and propensity score,
+\begin{align*}
+\E[\phi_0\mid X,S]
+&=\mu_{1,0}-\mu_{0,0}
++\frac{\E[A\{Y-\mu_{1,0}\}\mid X,S]}{e_0}\\
+&\quad-\frac{\E[(1-A)\{Y-\mu_{0,0}\}\mid X,S]}{1-e_0}\\
+&=\mu_{1,0}-\mu_{0,0}.
+\end{align*}
+Iterated expectations then give
+\begin{align*}
+\E[\phi_0\mid X=x]
+&=C_0(x)+C_1(x)=M(x),\\
+\E[(2S-1)\phi_0\mid X=x]
+&=-C_0(x)+C_1(x)=H(x).
+\end{align*}
+No division by $\Pp(S=s\mid X=x)$ occurs, so sensitive-state overlap is not required.
+\end{proof}
+
+\subsection{Proof of Lemma 2}
+
+\begin{proof}
+Let $r=e^{\eps}$ and write $q_0=m-d$ and $q_1=m+d$. The conditional action-LDP inequalities for released action $1$ are equivalent to
+\[
+|d|\le\frac{r-1}{r+1}m=\lambda_{\eps}m.
+\]
+The inequalities for released action $0$ are equivalent to
+\[
+|d|\le\frac{r-1}{r+1}(1-m)=\lambda_{\eps}(1-m).
+\]
+Together with $0\le q_0,q_1\le1$, these conditions are equivalent to Equation~(8). For $0<\eps<\infty$, intersecting the four supporting lines gives the four vertices $\NN$, $\TT$, $\RRp$, and $\RRm$. At $\eps=0$, $\lambda_0=0$ and the feasible set is $q_0=q_1$. As $\eps\to\infty$, $\lambda_{\eps}\to1$ and the feasible set expands to $[0,1]^2$.
+\end{proof}
+
+\subsection{Proof of Theorem 1}
+
+\begin{proof}
+Fix a context and suppress its dependence in $(M,H)$. Conditional incremental welfare is the linear functional $Mm+Hd$ over the feasible set characterized in Lemma~2. When $0<\eps<\infty$, the feasible set is a compact polytope, so a linear functional attains its maximum at a vertex. The four vertex scores are $0$, $M$, $(M+\lambda_{\eps}H)/2$, and $(M-\lambda_{\eps}H)/2$. Therefore
+\begin{align*}
+\max_{v\in\{\NN,\TT,\RRp,\RRm\}}G_v(M,H)
+&=\max\left\{0,M,\frac{M+\lambda_{\eps}H}{2},
+\frac{M-\lambda_{\eps}H}{2}\right\}\\
+&=\max\left\{\frac{M+|M|}{2},
+\frac{M+\lambda_{\eps}|H|}{2}\right\}\\
+&=\frac{M+\max\{|M|,\lambda_{\eps}|H|\}}{2}.
+\end{align*}
+The sign and magnitude comparisons give the stated selection rule away from ties. At $\eps=0$, the feasible set has $d=0$, so the optimum is $\max_{m\in[0,1]}Mm=(M+|M|)/2$. At $\eps=\infty$, the feasible set is $[0,1]^2$, and separate maximization in $q_0$ and $q_1$ gives $[C_0]_++[C_1]_+$, which equals the same formula with $\lambda_{\infty}=1$.
+
+For the population statement, the four score functions are measurable whenever $M$ and $H$ are measurable. Selecting the first maximizer under the fixed tie order therefore gives a measurable pointwise policy $q_\eps^\star$. Each selected channel is feasible, and every other feasible policy has conditional incremental welfare no larger than $\Phi_\eps\{M(x),H(x)\}$ for $P_X$-almost every $x$. Integrating this pointwise inequality proves both global optimality and the displayed value formula.
+\end{proof}
+
+\subsection{Proof of Theorem 2}
+
+\begin{proof}
+Fix $x$ and put $e_M=\widehat M(x)-M(x)$ and $e_H=\widehat H(x)-H(x)$. The fitted-minus-true score errors of $\NN$, $\TT$, $\RRp$, and $\RRm$ are, respectively,
+\[
+0,\qquad e_M,\qquad
+\frac{e_M+\lambda_{\eps}e_H}{2},\qquad
+\frac{e_M-\lambda_{\eps}e_H}{2}.
+\]
+Consequently,
+\[
+\max_v|\widehat G_v-G_v|
+\le \max\left\{|e_M|,
+\frac{|e_M|+\lambda_{\eps}|e_H|}{2}\right\}.
+\]
+Let $v^\star$ maximize the true scores and let $\widehat v$ be the first maximizer of the fitted scores. Since $\widehat G_{v^\star}-\widehat G_{\widehat v}\le0$,
+\begin{align*}
+G_{v^\star}-G_{\widehat v}
+&=(G_{v^\star}-\widehat G_{v^\star})
+ +(\widehat G_{v^\star}-\widehat G_{\widehat v})
+ +(\widehat G_{\widehat v}-G_{\widehat v})\\
+&\le2\max_v|\widehat G_v-G_v|\\
+&\le2|e_M|+\lambda_{\eps}|e_H|.
+\end{align*}
+The common baseline term $\E\{\mu_{0,0}(X,S)\}$ cancels from policy regret. Integrating the pointwise inequality with respect to an independent $X\sim P_X$ gives
+\[
+V(q_\eps^\star)-V(\widehat q_\eps)
+\le2\|\widehat M-M\|_{L_1(P_X)}
++\lambda_{\eps}\|\widehat H-H\|_{L_1(P_X)},
+\]
+as claimed.
+\end{proof}
+
+\subsection{Proof of Theorem 3}
+
+The following two auxiliary lemmas isolate the exact score gaps and the deterministic stability step used in the proof.
+
+\begin{lemma}[Exact Decision Gaps]
+\label{lem:decision-gap}
+Let $P_{\eps}$ be the better score among $\NN,\TT$ and $R_{\eps}$ the better score among $\RRp,\RRm$. Then
+\[
+|P_{\eps}-R_{\eps}|
+=\frac12\left||M|-\lambda_{\eps}|H|\right|.
+\]
+Writing $b=|M|$ and $a=\lambda_{\eps}|H|$, the strict-suboptimality gap in Equation~(10) is
+\[
+\Delta_{\eps}=
+\begin{cases}
+|b-a|/2,&b\ne a,\\
+b,&b=a>0,\\
++\infty,&b=a=0.
+\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+The better pooled score is $(M+|M|)/2$, and the better randomized score is $(M+\lambda_{\eps}|H|)/2$. This proves the first identity. If $a\ne b$, the better family is uniquely optimal and the best score in the other family is second. If $a=b>0$, one mechanism from each family is optimal, while the two remaining mechanisms lie $b$ below the common optimum. If $a=b=0$, every distinct canonical mechanism is optimal.
+\end{proof}
+
+\begin{lemma}[Deterministic Argmax Stability]
+\label{lem:stability}
+On $\cE_n$, if $\widehat q_{\eps}(x)$ is not truly optimal, then $\Delta_{\eps}(x)\le2\rho_{\eps,n}$. Its conditional regret is at most
+\[
+2\rho_{\eps,n}\one\{\Delta_{\eps}(x)\le2\rho_{\eps,n}\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Every canonical score changes by at most $\rho_{\eps,n}$. Let $v^{\star}$ be a true maximizer and $\widehat v$ a fitted maximizer. Then
+\begin{align*}
+G_{v^{\star}}-G_{\widehat v}
+&=(G_{v^{\star}}-\widehat G_{v^{\star}})
++(\widehat G_{v^{\star}}-\widehat G_{\widehat v})
++(\widehat G_{\widehat v}-G_{\widehat v})\\
+&\le2\rho_{\eps,n}.
+\end{align*}
+If $\widehat v$ is strictly suboptimal, its regret is at least $\Delta_{\eps}$. The pointwise statement follows.
+\end{proof}
+
+\begin{proof}
+First condition on the fitted functions, or equivalently on the training sample, and suppose that $\cE_n$ occurs. The quantities $\delta_{M,n}$, $\delta_{H,n}$, and $\rho_{\eps,n}$ are then deterministic, while the fresh evaluation context has distribution $P_X$. Lemma~\ref{lem:stability} and the common-baseline cancellation give
+\[
+V(q_{\eps}^{\star})-V(\widehat q_{\eps})
+\le2\rho_{\eps,n}
+\Pp_X\{\Delta_{\eps}(X)\le2\rho_{\eps,n}\}.
+\]
+Because $2\rho_{\eps,n}\le t_0$, Assumption~2 applies and yields
+\[
+V(q_{\eps}^{\star})-V(\widehat q_{\eps})
+\le2\rho_{\eps,n}C_{\Delta}(2\rho_{\eps,n})^{\alpha}
+=2^{1+\alpha}C_{\Delta}\rho_{\eps,n}^{1+\alpha}.
+\]
+This proves the pathwise assertion on $\cE_n$.
+
+For the expected assertion, let the outer expectation be over the training sample. If $|Y(a)|\le B_Y$ almost surely, then $|V(q)|\le B_Y$ for every policy $q$, and therefore $0\le V(q_\eps^\star)-V(\widehat q_\eps)\le2B_Y$ on $\cE_n^c$. Hence
+\begin{align*}
+\E\{V(q_\eps^\star)-V(\widehat q_\eps)\}
+&\le2^{1+\alpha}C_{\Delta}\rho_{\eps,n}^{1+\alpha}
+  +2B_Y\Pp(\cE_n^c)\\
+&\le2^{1+\alpha}C_{\Delta}\rho_{\eps,n}^{1+\alpha}
+  +2B_Y\zeta_n,
+\end{align*}
+which is the stated bound.
+\end{proof}
+
+\subsection{Proof of Theorem 4}
+
+\begin{proof}
+Let $\mathcal F_{\mathrm{nuis}}$ be the sigma-field generated by the nuisance sample. Work conditionally on $\mathcal F_{\mathrm{nuis}}$ and on the event $\cE_{\mathrm{nuis}}$, and set $\bar\eta=\widehat\eta$. The fitted nuisance functions are then fixed. As stipulated in Definition~3, the fitted propensity is clipped so that $\bar e\in[\eta,1-\eta]$ almost surely. Abbreviate the true nuisance functions by $(\mu_0,\mu_1,e)$.
+
+Conditioning further on $(X,S)$ and using the definitions of $e$ and the outcome regressions gives
+\[
+\E[A\{Y-\bar\mu_1\}\mid X,S]=e(\mu_1-\bar\mu_1)
+\]
+and
+\[
+\E[(1-A)\{Y-\bar\mu_0\}\mid X,S]=(1-e)(\mu_0-\bar\mu_0).
+\]
+Substitution into the augmented inverse-propensity score yields
+\[
+\begin{aligned}
+\E[\phi(O;\bar\eta)\mid X,S]
+={}&\bar\mu_1-\bar\mu_0
++\frac{e}{\bar e}(\mu_1-\bar\mu_1)\\
+&-\frac{1-e}{1-\bar e}(\mu_0-\bar\mu_0).
+\end{aligned}
+\]
+Subtracting $\mu_1-\mu_0$ and collecting terms gives the exact orthogonal remainder identity
+\[
+\E[\phi(O;\bar\eta)\mid X,S]-(\mu_1-\mu_0)
+=(\bar e-e)\left\{
+\frac{\bar\mu_1-\mu_1}{\bar e}
++\frac{\bar\mu_0-\mu_0}{1-\bar e}
+\right\}.
+\]
+For $j\in\{M,H\}$, multiply by $w_j(S)$ and condition on $X=x$. Since $|w_j(S)|=1$, $\bar e\wedge(1-\bar e)\ge\eta$, and all nuisance norms are taken on the realized support of $(X,S)$,
+\begin{align*}
+|b_j(x)|
+&\le \E\!\left[
+|\bar e-e|\left\{
+\frac{|\bar\mu_1-\mu_1|}{\bar e}
++\frac{|\bar\mu_0-\mu_0|}{1-\bar e}
+\right\}\middle|X=x\right]\\
+&\le\frac{2}{\eta}r_{e,n}r_{\mu,n}.
+\end{align*}
+Thus
+\[
+\|b_j\|_{\infty,P_X}
+\le\frac{2}{\eta}r_{e,n}r_{\mu,n},
+\qquad j\in\{M,H\}.
+\]
+On the joint second-stage regression event,
+\[
+\|\widehat j-j\|_{\infty,P_X}
+\le\|\widehat j-(j+b_j)\|_{\infty,P_X}
+  +\|b_j\|_{\infty,P_X}
+\le s_{j,n}+\frac{2}{\eta}r_{e,n}r_{\mu,n}
+\]
+simultaneously for $j=M,H$.
+
+Let $\cE_{\mathrm{reg}}$ denote this joint regression event. The assumption of Theorem~4 is $\Pp(\cE_{\mathrm{reg}}^c\mid\mathcal F_{\mathrm{nuis}})\le\zeta_n$ on $\cE_{\mathrm{nuis}}$. Therefore
+\begin{align*}
+\Pp(\cE_{\mathrm{nuis}}\cap\cE_{\mathrm{reg}})
+&=\E\!\left[
+\one\{\cE_{\mathrm{nuis}}\}
+\Pp(\cE_{\mathrm{reg}}\mid\mathcal F_{\mathrm{nuis}})
+\right]\\
+&\ge(1-\zeta_n)\Pp(\cE_{\mathrm{nuis}})\\
+&\ge(1-\zeta_n)(1-\gamma_n)
+\ge1-\gamma_n-\zeta_n.
+\end{align*}
+The asserted coordinate bounds hold on this event. The exact product in the remainder identity establishes the stated second-order dependence on nuisance errors.
+\end{proof}
+
+\subsection{Proof of Corollary 1}
+
+\begin{proof}
+Write
+\[
+r^{\mathrm{LP}}_{j,n}
+=\left(\frac{\log n}{n}\right)^{\beta_j/(2\beta_j+d)},
+\qquad j\in\{M,H\}.
+\]
+Take, for example, the conditional failure probability in Lemma~\ref{lem:uniform-regression} to be $\zeta_n=n^{-2}$. Since the regression-sample size satisfies $N\asymp n$ and the bandwidth has the stated order, Lemma~\ref{lem:uniform-regression} gives, conditionally on the nuisance sample and jointly for $j=M,H$,
+\[
+\|\widehat j-j\|_{\infty,P_X}
+\le C\left(r^{\mathrm{LP}}_{j,n}+\|b_j\|_{\infty,P_X}\right)
+\]
+with conditional probability tending to one. This is precisely where the stable-smoother argument is used: no smoothness of the nuisance-induced bias function $b_j$ is required.
+
+On the nuisance event, the orthogonal remainder calculation in the proof of Theorem~4 gives
+\[
+\|b_j\|_{\infty,P_X}
+\le\frac{2}{\eta}r_{e,n}r_{\mu,n},
+\qquad j\in\{M,H\}.
+\]
+Combining the nuisance and regression events therefore shows that, with probability tending to one,
+\[
+\|\widehat j-j\|_{\infty,P_X}
+\le C\left(r^{\mathrm{LP}}_{j,n}+r_{e,n}r_{\mu,n}\right)
+=: \bar\delta_{j,n},
+\qquad j\in\{M,H\},
+\]
+where $\bar\delta_{j,n}$ is deterministic. Here the probability conclusion uses the high-probability nuisance condition of Theorem~4, in particular $\gamma_n\to0$.
+
+Define $\bar\rho_{\eps,n}=\bar\delta_{M,n}+\lambda_{\eps}\bar\delta_{H,n}$. The assumed rates imply $\bar\rho_{\eps,n}\to0$, so for all sufficiently large $n$, $2\bar\rho_{\eps,n}\le t_0$. On the preceding high-probability event, Theorem~3 therefore gives
+\begin{align*}
+V(q_\eps^\star)-V(\widehat q_\eps)
+&\le C\bar\rho_{\eps,n}^{1+\alpha}\\
+&\le C\left[
+ r^{\mathrm{LP}}_{M,n}
+ +\lambda_{\eps}r^{\mathrm{LP}}_{H,n}
+ +(1+\lambda_{\eps})r_{e,n}r_{\mu,n}
+\right]^{1+\alpha}.
+\end{align*}
+Because the event has probability tending to one, this is exactly the $O_{\Pp}$ assertion in Corollary~1.
+\end{proof}
+
+\subsection{Proof of Theorem 5}
+
+The auxiliary minimax constructions invoked below are stated and proved in Section~\ref{app:minimax}.
+
+\begin{proof}
+Let $\lambda=\lambda_{\eps}$, $\lambda_{\min}=\tanh(\eps_{\min}/2)$, and $\lambda_{\max}=\tanh(\eps_{\max}/2)$. Then $0<\lambda_{\min}\le\lambda\le\lambda_{\max}<1$ uniformly over the budget interval. We prove the two lower-bound directions separately and then establish the matching upper bound.
+
+\paragraph{$M$ direction.}
+Choose a fixed $h_0>0$ sufficiently small. Use the support and hypercube construction in the proof of Lemma~\ref{lem:scaled-lower}, with smoothness $\beta_M$ and scale $\kappa=1$, and write the resulting functions as $f_\omega$. For all sufficiently large $n$, their amplitude can be chosen so that $\|f_\omega\|_\infty<\lambda_{\min}h_0/2$. Define the randomized-submodel coordinates
+\[
+H_\omega(x)=h_0,
+\qquad
+M_\omega(x)=\lambda h_0+2f_\omega(x).
+\]
+Let $\widetilde q$ be any measurable data-dependent policy whose deployed channel is in $\cQ_\eps$ almost surely. From it construct the soft decision
+\[
+\widehat\pi_M(x)=\big[2m\{\widetilde q(x)\}-1\big]_{[0,1]}.
+\]
+Equation~\eqref{eq:M-reduction} holds pointwise for every realized training sample. Integrating it over an independent test context and then averaging over the training sample gives
+\[
+\E_{P_\omega}\{V(q_\eps^\star)-V(\widetilde q)\}
+\ge \E_{P_\omega}\mathcal L_1(\widehat\pi_M,f_\omega).
+\]
+We now verify that the Assouad argument underlying Lemma~\ref{lem:scaled-lower} applies to the actual observational experiment. Let $P_\omega^n$ be the law of the $n$ observed tuples. Neighboring alternatives $\omega$ and $\omega^{(j)}$ have the same law of $(X,S,A)$ and the same outcome distribution when $A=0$. When $A=1$, their Gaussian conditional means differ by $2\{f_\omega(X)-f_{\omega^{(j)}}(X)\}$. Therefore
+\begin{align*}
+\mathrm{KL}(P_\omega^n,P_{\omega^{(j)}}^n)
+&=n\E\left[
+\one\{A=1\}
+\frac{\{2(f_\omega-f_{\omega^{(j)}})\}^2}{2\sigma^2}
+\right]\\
+&=\frac{n}{\sigma^2}\E\{f_\omega(X)-f_{\omega^{(j)}}(X)\}^2\\
+&=\frac{4n\delta_M^2w_M}{\sigma^2},
+\end{align*}
+where $\delta_M$ and $w_M$ are the bump amplitude and active-ball mass in that construction. Since $n\delta_M^2w_M$ is a fixed constant, the construction constants can be chosen so that the last display is bounded by a number strictly below $2$, uniformly in $n$ and $\eps$. Pinsker's inequality and the same neighboring-pair averaging used in Lemma~\ref{lem:scaled-lower} then imply
+\begin{equation}
+\inf_{\widetilde q}\sup_\omega
+\E_{P_\omega}\{V(q_\eps^\star)-V(\widetilde q)\}
+\ge c_M\delta_M^{1+\alpha}
+\asymp c_Ma_{M,n}^{1+\alpha}.
+\label{eq:lower-M}
+\end{equation}
+Thus the lower bound has been established directly for the observed-data experiment, rather than inferred solely from a comparison of KL orders.
+
+\paragraph{$H$ direction.}
+Use the construction in Lemma~\ref{lem:scaled-lower} with smoothness $\beta_H$ and scale $\kappa=\lambda$, and choose its amplitude so that $\|f_\omega\|_\infty<h_0/2$. Set
+\[
+M_\omega(x)=\lambda h_0,
+\qquad
+H_\omega(x)=h_0+2f_\omega(x).
+\]
+For any feasible learned channel define
+\[
+\widehat\pi_H(x)=\big[2d\{\widetilde q(x)\}/\lambda\big]_{[0,1]}.
+\]
+Equation~\eqref{eq:H-reduction} gives, after integration,
+\[
+\E_{P_\omega}\{V(q_\eps^\star)-V(\widetilde q)\}
+\ge \E_{P_\omega}\mathcal L_\lambda(\widehat\pi_H,f_\omega).
+\]
+For neighboring alternatives, the treated conditional means now differ by $2(2S-1)\{f_\omega-f_{\omega^{(j)}}\}$. Since $(2S-1)^2=1$, the observed-data KL divergence is again $4n\delta_H^2w_H/\sigma^2$. The Assouad--Pinsker pairing therefore gives, uniformly for $\lambda\in[\lambda_{\min},\lambda_{\max}]$,
+\begin{equation}
+\inf_{\widetilde q}\sup_\omega
+\E_{P_\omega}\{V(q_\eps^\star)-V(\widetilde q)\}
+\ge c_H(\lambda\delta_H)^{1+\alpha}
+\asymp c_H(\lambda a_{H,n})^{1+\alpha}.
+\label{eq:lower-H}
+\end{equation}
+
+\paragraph{Uniform membership of the hard subfamilies.}
+We verify that the two constructions above lie in one class with constants independent of $n$ and $\eps$. Lemma~\ref{lem:punctured-support} supplies common support-regularity and density constants. The derivative scaling in Lemma~\ref{lem:scaled-lower} places every $f_\omega$ in a fixed H\"older ball $\Sigma_{\mathcal A}(\beta_j,L_*)$ after choosing the bump constant once. Adding a constant does not change the Taylor-remainder bound. Hence, in the $M$ family,
+\[
+M_\omega\in\Sigma_{\mathcal A}(\beta_M,2L_*),
+\qquad
+H_\omega\in\Sigma_{\mathcal A}(\beta_H,0),
+\]
+and, in the $H$ family,
+\[
+M_\omega\in\Sigma_{\mathcal A}(\beta_M,0),
+\qquad
+H_\omega\in\Sigma_{\mathcal A}(\beta_H,2L_*).
+\]
+The construction thresholds in Equation~\eqref{eq:class-richness} ensure that the fixed radii $L_M,L_H$ dominate these values. Separately, by taking $h_0$ and the bump-amplitude constant sufficiently small, once and for all, we obtain $\|M_\omega\|_\infty\vee\|H_\omega\|_\infty\le B$ uniformly.
+
+It remains to verify the tie-aware margin condition. In the $M$ family, positivity of $M_\omega$ and $H_\omega$ follows from $\|f_\omega\|_\infty<\lambda_{\min}h_0/2$. On the retained region $f_\omega=0$, the mechanisms $\TT$ and $\RRp$ tie and Lemma~\ref{lem:decision-gap} gives strict-suboptimality gap $\lambda h_0$. On an active ball,
+\[
+\Delta_\eps(x)
+=\frac12|M_\omega(x)-\lambda H_\omega(x)|
+=|f_\omega(x)|.
+\]
+In the $H$ family, the same reasoning gives gap $\lambda h_0$ on the retained region and
+\[
+\Delta_\eps(x)
+=\frac12|\lambda H_\omega(x)-M_\omega(x)|
+=\lambda|f_\omega(x)|
+\]
+on an active ball. Choose a fixed $t_0<\lambda_{\min}h_0/2$. The retained-region tie points then do not enter $\{0<\Delta_\eps\le t\}$ for $t\le t_0$, while the active-ball probabilities are exactly the scaled margin probabilities established in Lemma~\ref{lem:scaled-lower}, with scales $1$ and $\lambda$, respectively. Because $\lambda$ ranges over a compact subset of $(0,1)$, one fixed $C_\Delta$ works for both families. Hence both hard subfamilies belong to the asserted fixed class uniformly in $(n,\eps)$.
+
+The minimax risk over the full class is at least its risk over either subfamily. Combining Equations~\eqref{eq:lower-M} and~\eqref{eq:lower-H}, and reducing the constant if necessary, yields
+\[
+\inf_{\widetilde q}\sup_{P\in\mathfrak P_{\eps}(\beta_M,\beta_H,\alpha;\Theta)}
+\E_P\{V(q_\eps^\star)-V(\widetilde q)\}
+\ge c\big[\max\{a_{M,n},\lambda a_{H,n}\}\big]^{1+\alpha}.
+\]
+
+\paragraph{Matching upper bound.}
+In the randomized Gaussian submodel, write $Z=2S-1$. The observed outcome is $Y=A\{M(X)+ZH(X)\}+A\xi_1+(1-A)\xi_0$. Define
+\[
+\Psi_M=2(2A-1)Y,
+\qquad
+\Psi_H=Z\Psi_M.
+\]
+Using $A\sim\mathrm{Bernoulli}(1/2)$, $Z$ symmetric and independent of $X$, and the centered independent noises,
+\[
+\E(\Psi_M\mid X)=M(X),
+\qquad
+\E(\Psi_H\mid X)=H(X).
+\]
+Both centered pseudo-outcomes are conditionally sub-Gaussian with a class-uniform parameter. Conditional on $(X,A,S)$, each pseudo-outcome is Gaussian with variance $4\sigma^2$, while its conditional mean differs from its $X$-conditional mean by a random quantity bounded by a constant multiple of $|M(X)|+|H(X)|\le2B$. Hoeffding's lemma for the bounded mean fluctuation, followed by the Gaussian moment-generating function, gives a sub-Gaussian proxy depending only on $(B,\sigma)$.
+
+Apply Lemma~\ref{lem:uniform-regression} to the two local-polynomial regressions defining $\widehat q_\eps^{\mathrm{LP}}$, with $N=n$, $b_j=0$, the bandwidths specified in the main paper, and conditional failure probability $n^{-K}$. A union bound gives, uniformly over $P\in\mathfrak P_{\eps}(\beta_M,\beta_H,\alpha;\Theta)$ and $\eps\in[\eps_{\min},\eps_{\max}]$, an event $\mathcal G_n$ with $\Pp_P(\mathcal G_n^c)\le Cn^{-K}$ on which
+\[
+\|\widehat M-M\|_{\infty,P_X}\le Cb_{M,n},
+\qquad
+\|\widehat H-H\|_{\infty,P_X}\le Cb_{H,n}.
+\]
+All constants are uniform because the support, density, H\"older, boundedness, kernel, and noise constants are fixed throughout the class. On $\mathcal G_n$,
+\[
+\rho_{\eps,n}
+\le C\{b_{M,n}+\lambda b_{H,n}\}
+\le2C\max\{b_{M,n},\lambda b_{H,n}\}.
+\]
+The right-hand side tends to zero uniformly over the budget interval, so $2\rho_{\eps,n}\le t_0$ for all sufficiently large $n$. The pathwise part of Theorem~3 then gives
+\[
+V(q_\eps^\star)-V(\widehat q_\eps^{\mathrm{LP}})
+\le C\big[\max\{b_{M,n},\lambda b_{H,n}\}\big]^{1+\alpha}
+\qquad\text{on }\mathcal G_n.
+\]
+
+No bounded-outcome assumption is needed to control the complement. For any two feasible policies, the baseline cancels and, pointwise,
+\begin{align*}
+|C_0(q_0-q_0')+C_1(q_1-q_1')|
+&\le |C_0|+|C_1|\\
+&\le |M|+|H|\le2B.
+\end{align*}
+Thus the contribution of $\mathcal G_n^c$ to expected regret is at most $2BCn^{-K}$. Put
+\[
+r_*=(1+\alpha)
+\min\left\{
+\frac{\beta_M}{2\beta_M+d},
+\frac{\beta_H}{2\beta_H+d}
+\right\}.
+\]
+Choosing any fixed $K>r_*$ makes $n^{-K}$ negligible relative to $[\max\{b_{M,n},\lambda b_{H,n}\}]^{1+\alpha}$ uniformly over the budget interval. Taking expectations proves
+\[
+\sup_{P\in\mathfrak P_{\eps}(\beta_M,\beta_H,\alpha;\Theta)}
+\E_P\{V(q_\eps^\star)-V(\widehat q_\eps^{\mathrm{LP}})\}
+\le C\big[\max\{b_{M,n},\lambda b_{H,n}\}\big]^{1+\alpha}.
+\]
+Finally, the minimax infimum is no larger than the risk of the particular learner $\widehat q_\eps^{\mathrm{LP}}$, which proves the middle inequality and completes the theorem.
+\end{proof}
+
+\section{Minimax Sharpness}
+\label{app:minimax}
+
+\begin{definition}[Fixed-Budget Nonparametric Class]
+\label{def:minimax-class}
+Fix $d\ge1$, smoothness indices $(\beta_M,\beta_H)$, margin exponent $\alpha\ge0$, noise level $\sigma>0$, and fixed constants
+\[
+\Theta=(c_0,r_0,\underline\mu,\overline\mu,L_M,L_H,B,C_{\Delta},t_0).
+\]
+For a privacy budget $\eps$, let
+$\mathfrak P_{\eps}(\beta_M,\beta_H,\alpha;\Theta)$ contain the distributions in the randomized Gaussian submodel of Definition~4 satisfying:
+\begin{enumerate}
+\item $P_X$ is supported on a $(c_0,r_0)$-regular compact set $\mathcal A\subseteq[0,1]^d$, and its density lies in $[\underline\mu,\overline\mu]$ on $\mathcal A$;
+\item $M\in\Sigma_{\mathcal A}(\beta_M,L_M)$ and
+$H\in\Sigma_{\mathcal A}(\beta_H,L_H)$, with
+$\|M\|_{\infty,P_X}\vee\|H\|_{\infty,P_X}\le B$;
+\item the tie-aware margin condition in Assumption~2 holds with $(C_{\Delta},t_0)$.
+\end{enumerate}
+The support may vary across distributions, but $\Theta$ is fixed independently of $n$ and $\eps$. The kernel used by the upper-bound estimator is fixed outside the model class. By Lemma~\ref{lem:population-moment}, no kernel-specific moment assumption is needed in this definition.
+
+For every compact interval $[\eps_{\min},\eps_{\max}]\subset(0,\infty)$, there are fixed construction thresholds
+\[
+(c_0^{\circ},r_0^{\circ},\underline\mu^{\circ},\overline\mu^{\circ},
+L_M^{\circ},L_H^{\circ},B^{\circ},C_{\Delta}^{\circ},t_0^{\circ})
+\]
+such that the class is sufficiently rich whenever
+\begin{gather}
+0<c_0\le c_0^{\circ},\quad
+0<r_0\le r_0^{\circ},\quad
+0<\underline\mu\le\underline\mu^{\circ},\nonumber\\
+\overline\mu\ge\overline\mu^{\circ},\quad
+L_M\ge L_M^{\circ},\quad L_H\ge L_H^{\circ},\nonumber\\
+B\ge B^{\circ},\quad C_{\Delta}\ge C_{\Delta}^{\circ},\quad
+0<t_0\le t_0^{\circ}.
+\label{eq:class-richness}
+\end{gather}
+These inequalities describe one fixed class; they do not define it through a sample-size-dependent hard family.
+\end{definition}
+
+\begin{remark}[Scope]
+The minimax statement is uniform on compact subsets of $(0,\infty)$, where $\lambda_{\eps}$ is bounded away from zero and one. It identifies the polynomial exponents for each fixed positive budget. It does not cover $\eps_n\downarrow0$, and it does not say that $H$ is statistically easier to estimate under stronger privacy. The factor $\lambda_{\eps}$ changes only the decision relevance of error in $H$.
+\end{remark}
+
+\begin{lemma}[Punctured-Grid Support Geometry]
+\label{lem:punctured-support}
+There are constants $c_{\mathcal A},r_{\mathcal A},\underline\mu_{\mathcal A},\overline\mu_{\mathcal A}>0$, depending only on $d$ and fixed packing constants, with the following property. For every sufficiently small $h>0$ and every collection of at most $c h^{-d}$ points $z_1,\ldots,z_m$ chosen from centers of a partition into blocks of side $6h$ whose closed $2h$-neighborhoods lie in the interior of a fixed cube, define
+\[
+Q_j=z_j+[-h,h]^d,\qquad B_j=B(z_j,h/4),
+\]
+and
+\[
+\mathcal A_h=
+\left(\mathcal C\setminus\bigcup_{j=1}^m\operatorname{int}(Q_j)\right)
+\cup\bigcup_{j=1}^m\overline B_j,
+\]
+where $\mathcal C\subset(0,1)^d$ is a fixed cube. If each $B_j$ receives probability mass $w=c_wh^d$ and the remaining mass is uniform on
+$\mathcal C\setminus\cup_j\operatorname{int}(Q_j)$, with $mw\le1/4$, then $\mathcal A_h$ is $(c_{\mathcal A},r_{\mathcal A})$-regular and the resulting density is between
+$\underline\mu_{\mathcal A}$ and $\overline\mu_{\mathcal A}$, uniformly in $(h,m)$.
+\end{lemma}
+
+\begin{proof}
+Let $R_h=\mathcal C\setminus\cup_j\operatorname{int}(Q_j)$. For $x\in R_h$ and $r\le h$, the ball $B(x,r)$ intersects the complement of at most one removed cube because the cubes are separated by at least $4h$. At a face, edge, or corner of that cube, one of the incident orthants remains in $R_h$; hence
+$\operatorname{Leb}\{R_h\cap B(x,r)\}\ge2^{-d}\operatorname{Leb}\{B(x,r)\}$, up to the same fixed factor at the boundary of $\mathcal C$. For $x\in B_j$ and $r\le h/4$, the intersection with $B_j$ contains a fixed spherical-cap fraction. For $h/4<r\le3h$, either the active ball itself or the adjacent retained region contributes a fixed multiple of $r^d$.
+
+For $x\in R_h$ and $h<r\le12h$, the already established lower bound on $R_h\cap B(x,h)$ is a fixed multiple of $h^d$, hence also a fixed multiple of $r^d$. For $x\in B_j$, the active ball gives the same conclusion. Finally, for $r>12h$, cover $B(x,r)\cap\mathcal C$ by the grid blocks of side $6h$, discarding a boundary layer of thickness $6h$. Each complete block contains at most one removed cube of volume $(2h)^d$, so at least the fixed fraction $1-3^{-d}$ of each complete block remains in $R_h$. Because $r>12h$, the boundary layer occupies at most a dimension-only fraction strictly below one. Intersecting with the fixed cube $\mathcal C$ costs at most another dimension-only factor. These cases establish uniform regularity for all $r\le r_{\mathcal A}$.
+
+The active-ball density equals
+$w/\operatorname{Leb}(B(0,h/4))=c_w/\operatorname{Leb}(B(0,1/4))$, independent of $h$. Because the holes occupy at most a fixed packing fraction, $\operatorname{Leb}(R_h)$ is bounded above and away from zero. Since $mw\le1/4$, the background density
+$(1-mw)/\operatorname{Leb}(R_h)$ is also bounded above and away from zero. This proves the density claim.
+\end{proof}
+
+\begin{lemma}[Uniform Scaled Soft-Decision Lower Bound]
+\label{lem:scaled-lower}
+Fix $d\ge1$, $\beta>0$, and $\alpha\ge0$ with $\alpha\beta\le d$. Let
+$\kappa\in[\kappa_{\min},\kappa_{\max}]\subset(0,\infty)$. In Gaussian regression
+\[
+Z=f(X)+\xi,\qquad \xi\sim N(0,\sigma^2),\qquad \xi\perp X,
+\]
+consider the class of regular-support distributions and functions
+$f\in\Sigma_{\mathcal A}(\beta,L)$. For a data-dependent soft decision
+$\widehat\pi_n:\mathbb R^d\to[0,1]$, define
+\begin{align}
+\mathcal L_{\kappa}(\widehat\pi_n,f)
+=\E_X\Big[\kappa|f(X)|\{&(1-\widehat\pi_n(X))\one\{f(X)>0\}\nonumber\\
+&+\widehat\pi_n(X)\one\{f(X)<0\}\}\Big].
+\label{eq:soft-loss}
+\end{align}
+There are constants $C,c,n_0>0$, uniform in $\kappa$, and finite subclasses satisfying
+\[
+\Pp\{0<\kappa|f(X)|\le t\}\le Ct^{\alpha},\qquad t>0,
+\]
+such that, for $n\ge n_0$,
+\begin{equation}
+\inf_{\widehat\pi_n}\sup_f
+\E\{\mathcal L_{\kappa}(\widehat\pi_n,f)\}
+\ge c\left(\kappa n^{-\beta/(2\beta+d)}\right)^{1+\alpha}.
+\label{eq:scaled-lower}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+h=c_hn^{-1/(2\beta+d)},\qquad
+\delta=c_{\delta}h^{\beta},\qquad w=c_wh^d.
+\]
+Choose $m$ separated grid points as in Lemma~\ref{lem:punctured-support}, where
+\begin{equation}
+m=\max\left\{1,\left\lfloor c_m\frac{(\kappa\delta)^{\alpha}}{w}\right\rfloor\right\}.
+\label{eq:number-balls}
+\end{equation}
+Because $\alpha\beta\le d$ and $\kappa$ lies in a fixed compact interval, the ratio $(\kappa\delta)^{\alpha}/w$ is bounded below by a positive constant and is at most a constant multiple of $h^{-d}$ for small $h$. A sufficiently small fixed $c_m$ therefore makes the required packing feasible and ensures $mw\le1/4$. The floor and the outer maximum in Equation~\eqref{eq:number-balls} change the target only by fixed factors, so
+$mw\asymp(\kappa\delta)^{\alpha}$ uniformly in $\kappa$. In the boundary case $\alpha\beta=d$, both sides are fixed multiples of $h^d$.
+
+Let $\psi$ be a $C^{\infty}$ function equal to one on $B(0,1/4)$ and zero outside $B(0,1/2)$. On the support $\mathcal A_h$ of Lemma~\ref{lem:punctured-support}, define the restrictions of
+\begin{equation}
+f_{\omega}(x)=\delta\sum_{j=1}^m\omega_j
+\psi\left(\frac{x-z_j}{h}\right),
+\qquad \omega\in\{-1,1\}^m.
+\label{eq:hard-functions}
+\end{equation}
+The transition annuli lie inside the removed cubes. Hence
+$f_{\omega}=\delta\omega_j$ on $B_j$ and $f_{\omega}=0$ on the retained region. Standard derivative scaling gives
+$\|f_{\omega}\|_{\Sigma_{\mathcal A_h}(\beta)}\le C\delta h^{-\beta}$; choosing $c_{\delta}$ small places every function in the fixed H\"older ball. Lemma~\ref{lem:punctured-support} supplies uniform support and density constants.
+
+The scaled margin is exact:
+\[
+\Pp\{0<\kappa|f_{\omega}(X)|\le t\}
+=\begin{cases}
+0,&t<\kappa\delta,\\
+mw,&t\ge\kappa\delta,
+\end{cases}
+\]
+and $mw\le C(\kappa\delta)^{\alpha}\le Ct^{\alpha}$ in the second case.
+
+It remains to prove the decision lower bound. Let $P_{\omega}^{n}$ be the $n$-sample law and let $\omega^{(j)}$ flip coordinate $j$. Neighboring experiments differ only on $B_j$, where their regression means differ by $2\delta$. Therefore
+\[
+\mathrm{KL}(P_{\omega}^{n},P_{\omega^{(j)}}^{n})
+=\frac{n}{2\sigma^2}\E\{f_{\omega}(X)-f_{\omega^{(j)}}(X)\}^2
+=\frac{2n\delta^2w}{\sigma^2}.
+\]
+Since $n\delta^2w$ is a fixed multiple of one, choose $c_{\delta}$ and $c_w$ so that this divergence is at most a constant $\eta_0<2$. Pinsker's inequality then gives
+$1-\mathrm{TV}(P_{\omega}^{n},P_{\omega^{(j)}}^{n})\ge c_*>0$.
+
+For a realized training sample, put
+$T_j=\E\{\widehat\pi_n(X)\mid X\in B_j,\text{ training sample}\}\in[0,1]$.
+For every neighboring pair with $\omega_j=1$,
+\[
+\E_{P_{\omega}^{n}}(1-T_j)+
+\E_{P_{\omega^{(j)}}^{n}}T_j
+\ge1-\mathrm{TV}(P_{\omega}^{n},P_{\omega^{(j)}}^{n})
+\ge c_*.
+\]
+Average this inequality over all pairs and all coordinates. The average soft-decision risk over the hypercube is at least
+$c_*m\kappa\delta w/2$. Thus
+\[
+\inf_{\widehat\pi_n}\sup_{\omega}
+\E\mathcal L_{\kappa}(\widehat\pi_n,f_{\omega})
+\ge c m\kappa\delta w
+\asymp(\kappa\delta)^{1+\alpha}.
+\]
+Substitution of $\delta\asymp n^{-\beta/(2\beta+d)}$ proves Equation~\eqref{eq:scaled-lower}, with constants uniform over the prescribed interval of $\kappa$.
+\end{proof}
+
+\begin{lemma}[Private-Channel Reductions]
+\label{lem:private-reduction}
+Fix $0<\lambda<1$ and $h_0>0$.
+\begin{enumerate}
+\item If $H=h_0$, $M=\lambda h_0+2f$, and $|f|<\lambda h_0/2$, define
+$\pi_M(q)=[2m(q)-1]_{[0,1]}$. Then, for every channel satisfying
+$|d|\le\lambda\min(m,1-m)$,
+\begin{align}
+G_{q^{\star}}-G_q\ge |f|\{&(1-\pi_M(q))\one\{f>0\}\nonumber\\
+&+\pi_M(q)\one\{f<0\}\}.
+\label{eq:M-reduction}
+\end{align}
+\item If $M=\lambda h_0$, $H=h_0+2f$, and $|f|<h_0/2$, define
+$\pi_H(q)=[2d(q)/\lambda]_{[0,1]}$. Then
+\begin{align}
+G_{q^{\star}}-G_q\ge\lambda|f|\{&(1-\pi_H(q))\one\{f>0\}\nonumber\\
+&+\pi_H(q)\one\{f<0\}\}.
+\label{eq:H-reduction}
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At the baseline $(M,H)=(\lambda h_0,h_0)$, write
+$B(q)=h_0(\lambda m+d)$. The diamond implies
+$B(q)\le\lambda h_0$, with equality on the edge joining $\RRp$ and $\TT$.
+
+For the first family, $f>0$ makes $\TT$ optimal and
+\[
+G_{\TT}-G_q=(\lambda h_0-B(q))+2f(1-m).
+\]
+If $m\ge1/2$, then $2(1-m)=1-\pi_M(q)$; if $m<1/2$, then
+$2(1-m)\ge1=1-\pi_M(q)$. For $f<0$, $\RRp$ is optimal. If $m\ge1/2$,
+\[
+G_{\RRp}-G_q=(\lambda h_0-B(q))+|f|(2m-1)
+\ge|f|\pi_M(q).
+\]
+If $m<1/2$, the right-hand side is zero and the inequality follows from optimality of $\RRp$. This proves Equation~\eqref{eq:M-reduction}.
+
+For the second family, $f>0$ makes $\RRp$ optimal and
+\[
+G_{\RRp}-G_q=(\lambda h_0-B(q))+f(\lambda-2d).
+\]
+When $d\ge0$, this is at least $\lambda f(1-\pi_H(q))$; when $d<0$, it is at least $\lambda f$ and $\pi_H(q)=0$. For $f<0$, $\TT$ is optimal. If $d\ge0$,
+\[
+G_{\TT}-G_q=(\lambda h_0-B(q))+2|f|d
+\ge\lambda|f|\pi_H(q).
+\]
+If $d<0$, the desired right-hand side is zero and optimality of $\TT$ suffices. This proves Equation~\eqref{eq:H-reduction}.
+\end{proof}
+
+
+\section{Additional Experimental Details}
+\label{app:experimental-details}
+
+\subsection{Data-Generating Process}
+\paragraph{Setting S1.}
+We generate i.i.d.\ observations \(O_i=(X_i,S_i,A_i,Y_i)\), where \(X_i=(X_{i1},X_{i2})\) and \(X_{i1},X_{i2}\stackrel{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}[-1,1]\). Let \(\operatorname{expit}(z)=\{1+\exp(-z)\}^{-1}\), define \(p(x)=0.25+0.5\operatorname{expit}(1.2x_1-0.8x_2)\), and draw \(S\mid X=x\sim\mathrm{Bernoulli}\{p(x)\}\). The true support-weighted coordinates are \(M(x)=0.6x_1\) and \(H(x)=0.6x_2/\tanh(1/2)\). We define the state-specific treatment effects as \(\tau_0(x)=\{M(x)-H(x)\}/[2\{1-p(x)\}]\) and \(\tau_1(x)=\{M(x)+H(x)\}/\{2p(x)\}\), so that \(C_0(x)=\{1-p(x)\}\tau_0(x)\), \(C_1(x)=p(x)\tau_1(x)\), \(M(x)=C_0(x)+C_1(x)\), and \(H(x)=C_1(x)-C_0(x)\). The untreated conditional mean is \(b(x,s)=0.5\sin(\pi x_1)+0.3x_2^2+0.25(2s-1)+0.2sx_1\). Potential outcomes are generated as \(Y(0)=b(X,S)+\xi_0\) and \(Y(1)=b(X,S)+\tau_S(X)+\xi_1\), where \(\tau_S(X)=(1-S)\tau_0(X)+S\tau_1(X)\) and \(\xi_0,\xi_1\stackrel{\mathrm{i.i.d.}}{\sim}N(0,0.5^2)\), independently of \((X,S)\). The historical action satisfies \(A\mid X=x,S=s\sim\mathrm{Bernoulli}\{e_0(x,s)\}\), with \(e_0(x,s)=0.1+0.8\operatorname{expit}\{0.7x_1-0.6x_2+0.8(2s-1)+0.4x_1x_2\}\), and is generated independently of \((\xi_0,\xi_1)\) conditional on \((X,S)\). Finally, the observed outcome is \(Y=AY(1)+(1-A)Y(0)\). By construction, conditional ignorability holds and \(0.1<e_0(x,s)<0.9\).
+
+\paragraph{Setting S2.}
+We generate i.i.d.\ observations \(O_i=(X_i,S_i,A_i,Y_i)\). The first covariate follows \(X_1\sim\mathrm{Unif}[-1,1]\). Independently, we draw \(J\sim\mathrm{Bernoulli}(1/2)\), generate \(B\mid J=0\sim\mathrm{Unif}[0,1]\) and \(B\mid J=1\sim\mathrm{Beta}(2,2)\), and set \(X_2=2B-1\). Let \(c=0.8\), \(r(u)=6u^5-15u^4+10u^3\), and define \(p(x_1)=0\) for \(x_1\leq-c\), \(p(x_1)=r\{(x_1+c)/(2c)\}\) for \(-c<x_1<c\), and \(p(x_1)=1\) for \(x_1\geq c\); we then draw \(S\mid X=x\sim\mathrm{Bernoulli}\{p(x_1)\}\). Define \(g(x)=0.9\sin(\pi x_2)+0.2x_1x_2\), \(\tau_0(x)=-g(x)\), and \(\tau_1(x)=g(x)\). The resulting support-weighted coordinates are \(M(x)=\{2p(x_1)-1\}g(x)\) and \(H(x)=g(x)\). The untreated conditional mean and conditional noise scale are \(b(x,s)=0.35\cos(\pi x_1x_2)+0.25x_1^2-0.30x_2+0.20(2s-1)x_1\) and \(\sigma(x,s)=0.35+0.15x_2^2+0.10s\), respectively. Let \(U_0,U_1\stackrel{\mathrm{i.i.d.}}{\sim}N(0,1)\), independently of \((X,S)\), set \(\rho=0.4\), and define \(\xi_0=\sigma(X,S)U_0\) and \(\xi_1=\sigma(X,S)\{\rho U_0+\sqrt{1-\rho^2}U_1\}\). Potential outcomes are \(Y(0)=b(X,S)+\xi_0\) and \(Y(1)=b(X,S)+\tau_S(X)+\xi_1\), where \(\tau_S(X)=(1-S)\tau_0(X)+S\tau_1(X)\). The historical action satisfies \(A\mid X=x,S=s\sim\mathrm{Bernoulli}\{e_0(x,s)\}\), where \(e_0(x,s)=0.12+0.76\operatorname{expit}\{0.7\sin(\pi x_1)-0.6x_2+0.8(2s-1)+0.5x_1x_2-0.3x_2^2\}\), and is conditionally independent of \((U_0,U_1)\). Finally, \(Y=AY(1)+(1-A)Y(0)\). This construction satisfies conditional ignorability and \(0.12<e_0(x,s)<0.88\), while sensitive-state overlap fails because \(p(x_1)=0\) for \(x_1\leq-0.8\) and \(p(x_1)=1\) for \(x_1\geq0.8\).
+
+
+\paragraph{Four-mechanism boundary-recovery setting.}
+This experiment is a paired variant of Setting S1. It uses the same distribution of \(X\), the same sensitive-state probability \(p(x)\), untreated conditional mean \(b(x,s)\), historical propensity score \(e_0(x,s)\), and independent Gaussian potential-outcome noises. Within each repetition, the same realized \((X,S,A,\xi_0,\xi_1)\) and the same honest data split are reused across the values of \(\kappa\); only the treatment-effect surface, and hence the treated potential outcome, changes with \(\kappa\).
+
+For a fixed privacy budget \(\eps>0\), let \(\lambda_{\eps}=\tanh(\eps/2)\). The reported experiment uses \(\eps=1\) and \(\kappa\in\{0.05,0.15,0.30\}\). Define \(M_{\kappa}(x)=\kappa x_1\) and \(H_{\kappa}(x)=\kappa x_2/\lambda_{\eps}\). As in Setting S1, the corresponding state-specific treatment effects are
+\[
+\tau_{0,\kappa}(x)
+=\frac{M_{\kappa}(x)-H_{\kappa}(x)}{2\{1-p(x)\}},
+\qquad
+\tau_{1,\kappa}(x)
+=\frac{M_{\kappa}(x)+H_{\kappa}(x)}{2p(x)},
+\]
+and \(\tau_{S,\kappa}(X)=(1-S)\tau_{0,\kappa}(X)+S\tau_{1,\kappa}(X)\). The potential outcomes and observed outcome are generated as \(Y(0)=b(X,S)+\xi_0\), \(Y(1)=b(X,S)+\tau_{S,\kappa}(X)+\xi_1\), and \(Y=AY(1)+(1-A)Y(0)\), with all other components unchanged from Setting S1.
+
+Because \(|M_{\kappa}(x)|=\kappa|x_1|\) and \(\lambda_{\eps}|H_{\kappa}(x)|=\kappa|x_2|\), the oracle boundaries are \(|x_1|=|x_2|\), independently of \(\kappa\). Away from the boundaries, the oracle selects \(\TT\) if \(x_1>|x_2|\), \(\NN\) if \(x_1<-|x_2|\), \(\RRp\) if \(x_2>|x_1|\), and \(\RRm\) if \(x_2<-|x_1|\). Moreover, the exact strict-suboptimality gap is
+\[
+\Delta_{\kappa}(x)
+=\frac{\kappa}{2}\,\bigl||x_1|-|x_2|\bigr|.
+\]
+Thus, increasing \(\kappa\) strengthens the welfare margin between competing mechanisms without moving the population decision boundaries.
+
+% Queue the Bank Marketing table for the top of the next page.
+\begin{table*}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{l|cc|cc|cc|cc|cc}
+        \toprule
+        Method & \multicolumn{2}{c|}{$\epsilon=0.5$} & \multicolumn{2}{c|}{$\epsilon=1$} & \multicolumn{2}{c|}{$\epsilon=2$} & \multicolumn{2}{c|}{$\epsilon=4$} & \multicolumn{2}{c}{$\epsilon\rightarrow\infty$} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+        & Welfare $\uparrow$ & Regret $\downarrow$ & Welfare $\uparrow$ & Regret $\downarrow$ & Welfare $\uparrow$ & Regret $\downarrow$ & Welfare $\uparrow$ & Regret $\downarrow$ & Welfare $\uparrow$ & Regret $\downarrow$ \\
+        \midrule
+        Oracle & $0.119\pm0.011$ & -- & $0.147\pm0.011$ & -- & $0.205\pm0.012$ & -- & $0.252\pm0.012$ & -- & $0.261\pm0.012$ & -- \\
+        OSB & $0.113\pm0.011$ & $0.006\pm0.0006$ & $0.113\pm0.011$ & $0.034\pm0.0014$ & $0.113\pm0.011$ & $0.092\pm0.0028$ & $0.113\pm0.011$ & $0.139\pm0.0038$ & $0.113\pm0.011$ & $0.148\pm0.0040$ \\
+        LSB & $0.109\pm0.012$ & $0.010\pm0.0052$ & $0.109\pm0.012$ & $0.038\pm0.0053$ & $0.109\pm0.012$ & $0.096\pm0.0059$ & $0.109\pm0.012$ & $0.143\pm0.0064$ & $0.109\pm0.012$ & $0.152\pm0.0065$ \\
+        VPR & $0.013\pm0.011$ & $0.106\pm0.0020$ & $0.084\pm0.011$ & $0.064\pm0.0019$ & $0.181\pm0.012$ & $0.024\pm0.0022$ & $0.247\pm0.012$ & $0.005\pm0.0027$ & $0.259\pm0.012$ & $0.002\pm0.0028$ \\
+        SPR & $0.072\pm0.014$ & $0.047\pm0.0071$ & $0.126\pm0.013$ & $0.021\pm0.0049$ & $0.200\pm0.012$ & $0.005\pm0.0027$ & $0.250\pm0.012$ & $0.002\pm0.0026$ & $0.259\pm0.012$ & $0.002\pm0.0028$ \\
+        ADPL & $0.115\pm0.011$ & $0.004\pm0.0028$ & $0.146\pm0.011$ & $0.001\pm0.0019$ & $0.203\pm0.012$ & $0.002\pm0.0020$ & $0.249\pm0.012$ & $0.003\pm0.0029$ & $0.259\pm0.012$ & $0.002\pm0.0028$ \\
+        \bottomrule
+    \end{tabular}}
+    \caption{Welfare and regret of competing policy-learning methods under different action-disclosure privacy budgets on the semi-synthetic Bank Marketing benchmark. Higher welfare and lower regret indicate better performance, and $\epsilon\rightarrow\infty$ denotes the non-private limit.}
+    \label{tab:semi-bank}
+\end{table*}
+
+\begingroup
+\subsection{Synthetic Experimental Protocol}
+\label{app:synthetic-evaluation}
+
+\paragraph{Training and test splits.}
+For each welfare repetition in S1 and S2, we allocate 40\% of the observations to nuisance fitting, 40\% to coordinate regression, and 20\% to testing. All methods and privacy budgets share the same test set within each repetition.
+
+\paragraph{Nuisance fits and coordinate regression.}
+We fit a propensity forest and two action-specific outcome forests on $(X,S)$. We grow 300 trees per forest with a minimum leaf size of 10 and unrestricted depth, considering all features at each split. We clip the fitted propensity to $[0.05,0.95]$ before computing the pseudo-outcomes. We subtract each public covariate's minimum and divide by its range, both computed on the coordinate-regression split. We fit local-linear regressions with the radial Epanechnikov kernel $K(u)=\max\{1-\|u\|^2,0\}$ and bandwidth $h=(\log N/N)^{1/6}$, where $N$ is the size of that split. At the boundary, the fit uses available training points within the kernel window. We set the fitted coordinate to zero if the local Gram matrix is singular or has condition number above $10^{12}$. The settings are fixed before test evaluation.
+
+\paragraph{Welfare and regret.}
+We compute test welfare by averaging the true untreated mean and the policy gain $C_0(X_i)q_0(X_i)+C_1(X_i)q_1(X_i)$ over the test set and adding the two averages. Regret is the Oracle's welfare minus the policy's welfare at the same privacy budget.
+\endgroup
+
+\subsection{Post-Hoc Randomization Baselines}
+\label{app:posthoc-baselines}
+
+Both post-hoc baselines first use the fitted coordinates to form
+\(
+\widehat C_0(x)=\{\widehat M(x)-\widehat H(x)\}/2
+\)
+and
+\(
+\widehat C_1(x)=\{\widehat M(x)+\widehat H(x)\}/2
+\),
+and then define the state-specific non-private recommendations
+\(\widehat r_s(x)=\one\{\widehat C_s(x)>0\}\), for \(s\in\{0,1\}\). Thus, a zero estimated coefficient is resolved in favor of action zero. For a privacy budget \(\eps\), let \(\lambda_{\eps}=\tanh(\eps/2)\), \(p^-_{\eps}=(1-\lambda_{\eps})/2\), and \(p^+_{\eps}=(1+\lambda_{\eps})/2\).
+
+The vanilla post-hoc randomized-response baseline (VPR) applies binary randomized response separately to each state-specific recommendation:
+\[
+q_s^{\mathrm{VPR}}(x)
+=p^-_{\eps}+\lambda_{\eps}\widehat r_s(x)
+=\begin{cases}
+p^+_{\eps},&\widehat r_s(x)=1,\\
+p^-_{\eps},&\widehat r_s(x)=0.
+\end{cases}
+\]
+Equivalently, VPR releases the recommended action with probability \(p^+_{\eps}\) and flips it with probability \(p^-_{\eps}\). It therefore introduces randomization even when \(\widehat r_0(x)=\widehat r_1(x)\).
+
+SPR is the strengthened version of this post-hoc rule. It keeps the common recommendation deterministic when the two state-specific recommendations agree and uses randomized response only when they disagree:
+\[
+(q_0^{\mathrm{SPR}},q_1^{\mathrm{SPR}})(x)
+=\begin{cases}
+(0,0)=\NN,&(\widehat r_0,\widehat r_1)=(0,0),\\
+(1,1)=\TT,&(\widehat r_0,\widehat r_1)=(1,1),\\
+(p^-_{\eps},p^+_{\eps})=\RRp,&(\widehat r_0,\widehat r_1)=(0,1),\\
+(p^+_{\eps},p^-_{\eps})=\RRm,&(\widehat r_0,\widehat r_1)=(1,0).
+\end{cases}
+\]
+Hence VPR and SPR coincide on contexts where the two recommendations disagree, while SPR avoids unnecessary randomization when they agree. Both returned channels satisfy conditional \(\eps\)-action-LDP exactly. At \(\eps=0\), the randomized-response vertices collapse to \((1/2,1/2)\); as \(\eps\to\infty\), both methods converge to the deterministic state-specific recommendations.
+
+\begingroup
+\section{Semi-Synthetic Bank Marketing}
+\label{app:bank-marketing}
+
+\paragraph{Dataset and design.}
+We use 45,211 records from the UCI Bank Marketing dataset~\citep{MoroRitaCortez2014} to evaluate policy welfare under a real joint distribution of public contexts and sensitive states. We take the recorded personal-loan indicator as the sensitive state. We use a fixed, stratified 20\% calibration subset to define six age bands and group the contact month into four calendar quarters. Both public variables are scaled to $[-1,1]$. The remaining records form the benchmark pool, with both loan states observed in all 24 context cells. We simulate historical actions and potential net-utility outcomes using the models from Setting~S1, with $p(x)$ set to the recorded loan prevalence in each context cell of the benchmark pool. These cell prevalences are fixed before repeated sampling and used only for simulation and evaluation. Policy estimation uses the assigned training records.
+
+\paragraph{Evaluation.}
+In each of 100 independent repetitions, we sample 10,000 records without replacement from the benchmark pool and split them into 4,000 for nuisance estimation, 4,000 for coordinate regression, and 2,000 for evaluation. We use the random-forest nuisance estimators and local-linear coordinate regression from the main experiment. All methods share the same records, splits, and simulated outcomes. We evaluate expected welfare at the held-out public contexts under the empirical benchmark distribution and compute regret relative to the Oracle at the same privacy budget. Table~\ref{tab:semi-bank} reports means $\pm$ standard deviations across repetitions.
+
+\paragraph{Results.}
+Table~\ref{tab:semi-bank} shows that ADPL achieves welfare close to the Oracle across privacy budgets. The largest advantage over the post-hoc baselines occurs at $\eps=0.5$, where mean regret is $0.004$ for ADPL, $0.047$ for SPR, and $0.106$ for VPR. At $\eps=4$ and in the non-private limit, both ADPL and SPR have mean regret between $0.002$ and $0.003$.
+\begin{thebibliography}{}
+
+\bibitem[Moro et~al.(2014)Moro, Rita, and Cortez]{MoroRitaCortez2014}
+Moro, S.; Rita, P.; and Cortez, P. 2014.
+\textit{Bank Marketing}.
+UCI Machine Learning Repository. DOI: 10.24432/C5K306.
+
+\end{thebibliography}
+\endgroup
+\end{document}
